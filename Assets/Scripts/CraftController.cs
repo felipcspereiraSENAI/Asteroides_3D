@@ -24,6 +24,14 @@ public class CraftController : MonoBehaviour
 
     void Update()
     {
+        
+        
+       if (Gamepad.current != null)
+        {
+            moveInput = Gamepad.current.leftStick.ReadValue();
+        }
+
+                
         // Aplica o movimento contínuo usando o último valor recebido pelo OnMove
         Vector3 movement = new Vector3(moveInput.x, 0f, moveInput.y) * moveSpeed * Time.deltaTime;
         transform.Translate(movement, Space.World);
