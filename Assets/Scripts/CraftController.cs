@@ -15,11 +15,14 @@ public class CraftController : MonoBehaviour
     public float tiltAngle = 30f;
 
     private Vector2 moveInput;
+    private bool inputTeclas;
 
     // Callback nativo chamado automaticamente pelo PlayerInput (Behavior: Send Messages)
     public void OnMove(InputValue value)
     {
         moveInput = value.Get<Vector2>();
+        inputTeclas = true;
+
     }
 
     void Update()
@@ -30,8 +33,7 @@ public class CraftController : MonoBehaviour
         {
             moveInput = Gamepad.current.leftStick.ReadValue();
         }
-
-                
+     
         // Aplica o movimento contínuo usando o último valor recebido pelo OnMove
         Vector3 movement = new Vector3(moveInput.x, 0f, moveInput.y) * moveSpeed * Time.deltaTime;
         transform.Translate(movement, Space.World);
